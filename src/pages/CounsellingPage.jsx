@@ -289,7 +289,7 @@ export default function CounsellingPage() {
               </div>
               {l.notes && <div style={{ marginTop: 4, fontSize: 12, color: '#64748b' }}>📝 {l.notes}</div>}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10, fontSize: 11, color: '#94a3b8' }}>
-                <span>Registered: <strong style={{ color: '#64748b', fontWeight: 600 }}>{fmtDateTime(l.createdAt)}</strong></span>
+                <span>Created: <strong style={{ color: '#64748b', fontWeight: 600 }}>{fmtDateTime(l.createdAt)}</strong></span>
                 <button onClick={() => editNotes(l)} style={{ ...btn('#f1f5f9', '#64748b'), padding: '4px 10px', fontSize: 11 }}>📝 Notes</button>
               </div>
             </div>
@@ -302,7 +302,7 @@ export default function CounsellingPage() {
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
               <thead>
                 <tr style={{ background: '#f8fafc', borderBottom: '1.5px solid #e2e8f0' }}>
-                  {['#','Name','Phone','CA Level','Route','Last Exam','Student Type','Attempt','Slot Date','Window','Slot Status','Slot Time','Notes','Subs','Registered'].map(h => (
+                  {['#','Created','Name','Phone','CA Level','Route','Last Exam','Student Type','Attempt','Slot Date','Window','Slot Status','Slot Time','Notes','Subs'].map(h => (
                     <th key={h} style={th}>{h}</th>
                   ))}
                 </tr>
@@ -322,6 +322,7 @@ export default function CounsellingPage() {
                     onMouseLeave={e => e.currentTarget.style.background = '#fff'}
                   >
                     <td style={{ ...td, color: '#94a3b8', fontSize: 12 }}>{(page - 1) * limit + i + 1}</td>
+                    <td style={{ ...td, color: '#475569', whiteSpace: 'nowrap' }}>{fmtDateTime(l.createdAt)}</td>
                     <td style={{ ...td, fontWeight: 700, color: '#0f172a', whiteSpace: 'nowrap' }}>{l.name || '—'}</td>
                     <td style={{ ...td, whiteSpace: 'nowrap' }}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
@@ -363,7 +364,6 @@ export default function CounsellingPage() {
                         {l.submissionCount ?? 1}×
                       </span>
                     </td>
-                    <td style={{ ...td, color: '#475569', whiteSpace: 'nowrap' }}>{fmtDateTime(l.createdAt)}</td>
                   </tr>
                 ))}
               </tbody>
