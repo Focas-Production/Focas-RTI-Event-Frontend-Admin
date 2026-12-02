@@ -6,7 +6,7 @@ const GREEN = '#1D9E75';
 
 // Mirror the option sets enforced by the backend (counsellingController.js).
 const SLOT_STATUSES = ['pending', 'confirmed', 'attended', 'no_show'];
-const ATTEMPTS      = ['Sep 2026', 'Jan 2027', 'May 2027'];
+const ATTEMPTS      = ['Jan 2027', 'May 2027', 'Sep 2027', 'Sep 2026'];
 const STUDENT_TYPES = ['Full Time CA Student', 'College Goer', 'Working Professional'];
 const ROUTES        = ['Direct Entry', 'Foundation Entry'];
 
